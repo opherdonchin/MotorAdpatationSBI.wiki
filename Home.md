@@ -19,6 +19,7 @@ How we work and how the tooling works. None yet.
 ## Code
 
 - [[Code-environment]] — the pixi environment and its smoke tests.
+- [[Code-process-scripts]] — the two scripts and three hooks behind the working process.
 
 ## Concepts
 
