@@ -5,10 +5,6 @@
 | **Covers** | `.github/skills/scripts/wiki_status.py`, `.github/skills/scripts/session_context.sh`, `.claude/settings.json` |
 | **As of** | `1534c15` |
 
-This page is `needs-review` because PR #7 was merged without the explain-back for
-`wiki_status.py` (see
-[issue #8](https://github.com/opherdonchin/MotorAdpatationSBI/issues/8)).
-
 ## What it does
 
 These three files are all the machinery behind the working process. Everything else in
