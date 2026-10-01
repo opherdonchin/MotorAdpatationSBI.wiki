@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | draft |
+| **Status** | understood |
 | **Covers** | `pyproject.toml`, `tests/test_environment.py` |
 | **As of** | `2c11b3a` |
 
