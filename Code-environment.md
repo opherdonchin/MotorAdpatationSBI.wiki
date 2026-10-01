@@ -3,7 +3,7 @@
 | **Kind** | code |
 | **Status** | draft |
 | **Covers** | `pyproject.toml`, `tests/test_environment.py` |
-| **As of** | `d7b01cc` |
+| **As of** | `2c11b3a` |
 
 ## What it does
 
@@ -26,24 +26,24 @@ any scientific result:
 
 ## How and why
 
-- **Where packages come from** ([pyproject.toml#L20-L44](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L20-L44)).
+- **Where packages come from** ([pyproject.toml#L20-L44](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L20-L44)).
   Everything comes from conda-forge except BayesFlow, which only exists on PyPI.
   conda-forge supplies the compiler and linear-algebra libraries PyMC needs. Reasons:
   [decision 0001](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0001-pixi-conda-forge.md).
-- **GPU** ([L22-L23](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L22-L23), [L31-L32](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L31-L32)).
+- **GPU** ([L22-L23](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L22-L23), [L31-L32](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L31-L32)).
   The platform entry declares that CUDA 12 is available, and `jaxlib` is restricted to
   its CUDA builds. Without both, pixi would install a CPU-only JAX.
-- **Pins** ([L30-L35](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L30-L35), [L43](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L43)).
+- **Pins** ([L30-L35](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L30-L35), [L43](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L43)).
   The fast-moving packages are pinned to a minor version, BayesFlow to an exact
   version. `pixi.lock` pins every package exactly; the manifest pins say how far a
   re-lock is allowed to move.
-- **Two packages in one install** ([L14-L16](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L14-L16)). Simulators
+- **Two packages in one install** ([L14-L16](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L14-L16)). Simulators
   are kept outside `src/motor_sbi/` on purpose, but notebooks need to import them, so
   both directories are listed as packages of the one distribution.
-- **Keras backend** ([L46-L47](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/pyproject.toml#L46-L47)). The environment sets
+- **Keras backend** ([L46-L47](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L46-L47)). The environment sets
   `KERAS_BACKEND=jax` on activation. Reasons:
   [decision 0003](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0003-keras-jax-backend.md).
-- **Seeding in the tests** ([test_environment.py#L64-L76](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/tests/test_environment.py#L64-L76)).
+- **Seeding in the tests** ([test_environment.py#L64-L76](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L64-L76)).
   One root generator is split into separate streams for simulation and for Keras. The
   BayesFlow simulator functions use their stream directly from the enclosing scope,
   because BayesFlow's simulator wrapper takes no `rng` argument.
@@ -63,13 +63,10 @@ dependencies.
   [issue #4](https://github.com/opherdonchin/MotorAdpatationSBI/issues/4).
 - **PyMC sampling after JAX is loaded.** PyMC's default multi-core sampling forks the
   process, which can deadlock once JAX is imported. The test uses `cores=1`
-  ([L51](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/tests/test_environment.py#L51)); the setup for notebooks is still to be
+  ([L51](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L51)); the setup for notebooks is still to be
   decided.
 - **`CouplingFlow` with one parameter does not build.** The test uses `FlowMatching`
-  for that reason ([L85-L87](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/tests/test_environment.py#L85-L87)). It is a property
+  for that reason ([L85-L87](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L85-L87)). It is a property
   of coupling flows, not a version problem.
 - **The machine needs an NVIDIA GPU with a CUDA 12 capable driver.** On a machine
   without one, `pixi install` fails rather than falling back to CPU.
-- **The test seed is hand-typed.** `ROOT_SEED`
-  ([L12](https://github.com/opherdonchin/MotorAdpatationSBI/blob/d7b01cc/tests/test_environment.py#L12)) was written by hand, not generated with
-  `secrets.randbits(128)` as the project rule asks. To be fixed.
