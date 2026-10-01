@@ -104,7 +104,10 @@ scientific code depends on them.
   fetched recently, the report is about an older `main`.
 - **`session_context.sh` must never fail or hang.** Any new section needs a timeout
   and a fallback, or it can block every session start.
-- **The 10-line threshold is arbitrary.** It was chosen without data; expect to tune it.
+- **The staleness threshold is arbitrary.** A code page becomes `stale` once more than
+  10 lines of the files it covers have changed since its `As of` commit (the staleness
+  rule above; 10 is the default of the script's `--threshold` option). The number was
+  chosen without data; expect to tune it.
 - **The compaction hooks are untested in a live compaction,** and whether the
   pre-compaction line affects the summary is unknown.
 - **Hooks are Claude Code only.** Other agents get the skills but not the automatic
