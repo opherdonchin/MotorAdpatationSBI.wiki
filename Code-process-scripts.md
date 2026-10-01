@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | needs-review |
+| **Status** | understood |
 | **Covers** | `.github/skills/scripts/wiki_status.py`, `.github/skills/scripts/session_context.sh`, `.claude/settings.json` |
 | **As of** | `1534c15` |
 
@@ -105,8 +105,7 @@ scientific code depends on them.
 - **`session_context.sh` must never fail or hang.** Any new section needs a timeout
   and a fallback, or it can block every session start.
 - **The staleness threshold is arbitrary.** A code page becomes `stale` once more than
-  10 lines of the files it covers have changed since its `As of` commit (the staleness
-  rule above; 10 is the default of the script's `--threshold` option). The number was
+  10 lines of the files it covers have changed since its `As of` commit (see 'staleness rule' above; 10 is the default of the script's `--threshold` option). The number was
   chosen without data; expect to tune it.
 - **The compaction hooks are untested in a live compaction,** and whether the
   pre-compaction line affects the summary is unknown.
