@@ -1,9 +1,9 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | stale |
+| **Status** | draft |
 | **Covers** | `pyproject.toml`, `tests/test_environment.py` |
-| **As of** | `2c11b3a` |
+| **As of** | `042f451` |
 
 ## What it does
 
@@ -12,38 +12,44 @@
 
 The environment provides Python 3.12 with JAX on the GPU, Keras (running on JAX),
 BayesFlow, PyMC and ArviZ, plus JupyterLab, pytest and ruff. It also installs this
-repo's two importable packages, `motor_sbi` and `simulators`, in editable form, so
-changes to the code take effect without reinstalling.
+repo's three importable packages, `motor_sbi`, `models` and `designs`, in editable
+form, so changes to the code take effect without reinstalling.
 
 `tests/test_environment.py` holds five smoke tests. They check the installation, not
 any scientific result:
 
 1. Keras is using the JAX backend.
 2. JAX sees the GPU.
-3. `motor_sbi` and `simulators` import.
+3. `motor_sbi`, `models` and `designs` import.
 4. A tiny PyMC model recovers a known mean.
 5. A tiny BayesFlow model simulates, trains for two epochs and produces finite samples.
 
 ## How and why
 
-- **Where packages come from** ([pyproject.toml#L20-L44](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L20-L44)).
+- **Where packages come from** ([pyproject.toml#L20-L44](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L20-L44)).
   Everything comes from conda-forge except BayesFlow, which only exists on PyPI.
   conda-forge supplies the compiler and linear-algebra libraries PyMC needs. Reasons:
   [decision 0001](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0001-pixi-conda-forge.md).
-- **GPU** ([L22-L23](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L22-L23), [L31-L32](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L31-L32)).
+- **GPU** ([L22-L23](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L22-L23), [L31-L32](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L31-L32)).
   The platform entry declares that CUDA 12 is available, and `jaxlib` is restricted to
   its CUDA builds. Without both, pixi would install a CPU-only JAX.
-- **Pins** ([L30-L35](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L30-L35), [L43](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L43)).
+- **Pins** ([L30-L35](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L30-L35), [L43](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L43)).
   The fast-moving packages are pinned to a minor version, BayesFlow to an exact
   version. `pixi.lock` pins every package exactly; the manifest pins say how far a
   re-lock is allowed to move.
-- **Two packages in one install** ([L14-L16](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L14-L16)). Simulators
-  are kept outside `src/motor_sbi/` on purpose, but notebooks need to import them, so
-  both directories are listed as packages of the one distribution.
-- **Keras backend** ([L46-L47](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/pyproject.toml#L46-L47)). The environment sets
+- **Three packages in one install** ([L14-L16](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L14-L16)). The
+  framework (`motor_sbi`), the Models (`models`) and the Task and experiment designs
+  (`designs`) are kept apart on purpose
+  ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0006-models-tasks-and-designs.md)),
+  but notebooks import all three, so all are packages of the one distribution, all
+  under `src/`.
+- **Naming checked by ruff** ([L61-L70](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L61-L70)). `ruff`
+  checks PEP 8 naming, except for the symbols of a Model's equations (`A`, `B`,
+  `mu_logit_A`), which are listed by name.
+- **Keras backend** ([L46-L47](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/pyproject.toml#L46-L47)). The environment sets
   `KERAS_BACKEND=jax` on activation. Reasons:
   [decision 0003](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0003-keras-jax-backend.md).
-- **Seeding in the tests** ([test_environment.py#L64-L76](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L64-L76)).
+- **Seeding in the tests** ([test_environment.py#L64-L76](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/tests/test_environment.py#L65-L77)).
   One root generator is split into separate streams for simulation and for Keras. The
   BayesFlow simulator functions use their stream directly from the enclosing scope,
   because BayesFlow's simulator wrapper takes no `rng` argument.
