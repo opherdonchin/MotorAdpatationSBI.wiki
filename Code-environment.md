@@ -69,10 +69,10 @@ dependencies.
   [issue #4](https://github.com/opherdonchin/MotorAdpatationSBI/issues/4).
 - **PyMC sampling after JAX is loaded.** PyMC's default multi-core sampling forks the
   process, which can deadlock once JAX is imported. The test uses `cores=1`
-  ([L51](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L51)); the setup for notebooks is still to be
+  ([L52](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/tests/test_environment.py#L52)); the setup for notebooks is still to be
   decided.
 - **`CouplingFlow` with one parameter does not build.** The test uses `FlowMatching`
-  for that reason ([L85-L87](https://github.com/opherdonchin/MotorAdpatationSBI/blob/2c11b3a/tests/test_environment.py#L85-L87)). It is a property
+  for that reason ([L86-L88](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/tests/test_environment.py#L86-L88)). It is a property
   of coupling flows, not a version problem.
 - **The machine needs an NVIDIA GPU with a CUDA 12 capable driver.** On a machine
   without one, `pixi install` fails rather than falling back to CPU.
