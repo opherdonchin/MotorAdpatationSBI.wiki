@@ -19,14 +19,15 @@ How we work and how the tooling works. None yet.
 ## Code
 
 - [[Code-environment]] — the pixi environment and its smoke tests.
-- [[Code-process-scripts]]
-- [[Code-one-state-model]]
-- [[Code-visuomotor-adaptation-designs]]
-- [[Code-experiments]] — the two scripts and three hooks behind the working process.
+- [[Code-process-scripts]] — the two scripts and three hooks behind the working process.
+- [[Code-one-state-model]] — the one-state Model: its parameters, Prior Sampler and Simulator.
+- [[Code-visuomotor-adaptation-designs]] — the visuomotor adaptation Task and its Schedule Generator.
+- [[Code-experiments]] — simulating, saving and loading Experiments for any Model.
 
 ## Concepts
 
-None yet.
+- [[Concept-vocabulary]] — the project's terms in plain words.
+- [[Concept-amortized-inference]] — what a BayesFlow posterior network is trained to do, and how it is checked.
 
 ## Resources
 
