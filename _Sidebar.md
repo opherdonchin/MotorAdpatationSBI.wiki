@@ -13,5 +13,6 @@
 
 **Concepts**
 - [[Concept-vocabulary]]
+- [[Concept-amortized-inference]]
 
 **Resources**
