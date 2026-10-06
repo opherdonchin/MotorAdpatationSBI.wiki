@@ -9,6 +9,7 @@
 - [[Code-process-scripts]]
 - [[Code-one-state-model]]
 - [[Code-visuomotor-adaptation-designs]]
+- [[Code-experiments]]
 
 **Concepts**
 - [[Concept-vocabulary]]

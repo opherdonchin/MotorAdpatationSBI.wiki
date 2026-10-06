@@ -21,7 +21,8 @@ How we work and how the tooling works. None yet.
 - [[Code-environment]] — the pixi environment and its smoke tests.
 - [[Code-process-scripts]]
 - [[Code-one-state-model]]
-- [[Code-visuomotor-adaptation-designs]] — the two scripts and three hooks behind the working process.
+- [[Code-visuomotor-adaptation-designs]]
+- [[Code-experiments]] — the two scripts and three hooks behind the working process.
 
 ## Concepts
 
