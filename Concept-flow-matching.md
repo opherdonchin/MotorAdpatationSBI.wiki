@@ -42,7 +42,7 @@ Picture all 1,000 noise points at once: a round cloud at time 0, which the veloc
 Any field that carries the round cloud onto the posterior would do, and there are many. Flow matching picks one that can be learned from simulations. It is defined by a construction, done in imagination:
 
 1. Take a great many noise points $z$, and equally many true parameter values $\theta$ drawn from the posterior for this Sitting. Pair them at random.
-2. Join each pair by a straight line, travelled at constant speed. A point on the line from $z$ to $\theta$ is at $x_t = (1 - t)\, z + t\, \theta$ at time $t$, and its velocity is $\theta - z$ the whole way.
+2. Join each pair by a straight line, travelled at constant speed. A point on the line from $z$ to $\theta$ is at $x_t = (1 - t) z + t \theta$ at time $t$, and its velocity is $\theta - z$ the whole way.
 3. These lines cross. Through any place $x$ at any time $t$ pass many lines, coming from different $z$ and going to different $\theta$, each with its own velocity.
 4. The **target velocity** at $(x, t)$ is the *average* of the velocities of all the lines passing through there:
 
@@ -72,7 +72,7 @@ So each training step, for each Sitting in the batch:
 
 1. compute the summary $s$ of the Sitting;
 2. draw one noise point $z$ and one time $t$;
-3. put a point on the line: $x_t = (1 - t)\, z + t\, \theta$;
+3. put a point on the line: $x_t = (1 - t) z + t \theta$;
 4. ask the network for the velocity there, and penalize its squared distance from this one line's velocity:
 
 ```math

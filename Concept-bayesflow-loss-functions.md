@@ -36,7 +36,7 @@ What these velocities are, why matching single lines teaches the right average, 
 
 A diffusion model is the same idea with a different journey. Read [[Concept-flow-matching]] first; only the differences are given here.
 
-- **The scaffolding.** Instead of straight lines from noise to $\theta$, take a true $\theta$ and blend it with noise: $x_t = \alpha_t\, \theta + \sigma_t\, z$, with little noise at one end of the time axis and nothing but noise at the other. (Flow matching is the case $\alpha_t = t$, $\sigma_t = 1 - t$.)
+- **The scaffolding.** Instead of straight lines from noise to $\theta$, take a true $\theta$ and blend it with noise: $x_t = \alpha_t \theta + \sigma_t z$, with little noise at one end of the time axis and nothing but noise at the other. (Flow matching is the case $\alpha_t = t$, $\sigma_t = 1 - t$.)
 - **What the network outputs.** Given the blend $x_t$, the noise level and the summary $s$, the network guesses the noise $z$ that was mixed in. The loss is the squared error of that guess, $\lVert \hat z(x_t, t, s) - z \rVert^2$.
 - **Why that is enough.** Many combinations of $\theta$ and $z$ give the same blend, so, exactly as with the crossing lines, the best possible single answer is the *average* noise at that place. Knowing the average noise at every place and noise level is the same as knowing which way to nudge a point to make it look more like a posterior draw. Sampling starts from pure noise and applies those nudges step by step, from the noisy end to the clean end.
 - **What the loss means.** As for flow matching: a floor that no network can remove (blends that could have come from many different noises) plus the network's error; only the sum is seen.
