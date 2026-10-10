@@ -40,55 +40,61 @@ Capitalized words are technical terms; lower case is ordinary language.
 
 ## The picture
 
+The workflow of a Simulated Experiment, read from top to bottom. The Runnables are the spine.
+
 ```mermaid
 flowchart TB
-    subgraph DEF["Definitions: what we believe (mathematics, cannot be run)"]
-        direction LR
-        Prior
-        SD["Schedule Design"]
-        Model
-        IM["Inference Method"]
-    end
-    subgraph RUN["Runnables: what we run (code, can be Checked)"]
-        direction LR
-        PS["Prior Sampler"]
-        SG["Schedule Generator"]
-        Sim["Simulator"]
-        LF["Likelihood Function"]
-        IE["Inference Engine"]
-    end
-    subgraph DATA["Data: what happened"]
-        direction LR
-        Theta["parameter values"]
-        Sched["Schedule"]
-        Sit["Sittings"]
-        GT["Ground Truth"]
-        Exp["Experiment"]
-    end
+    Prior(["Prior"]):::definition
+    SD(["Schedule Design"]):::definition
+    PS["Prior Sampler"]:::runnable
+    SG["Schedule Generator"]:::runnable
+    Theta[/"parameter values"/]:::data
+    Sched[/"Schedule"/]:::data
+    Model(["Model"]):::definition
+    Sim["Simulator"]:::runnable
+    GT[/"Ground Truth"/]:::data
+    Exp[/"Experiment: Schedules and Sittings"/]:::data
+    IM(["Inference Method"]):::definition
+    LF["Likelihood Function"]:::runnable
+    IE["Inference Engine"]:::runnable
+    Post[/"posterior"/]:::data
+    Check{{"Check"}}:::check
+
     Prior -.-> PS
     SD -.-> SG
+    PS ==> Theta
+    SG ==> Sched
+    Theta ==> Sim
+    Sched ==> Sim
     Model -.-> Sim
     Model -.-> LF
-    IM -.-> IE
-    PS --> Theta
-    SG --> Sched
-    Theta --> Sim
-    Sched --> Sim
-    Sim --> Sit
+    Sim ==> Exp
     Sim --> GT
-    Sched --> Exp
-    Sit --> Exp
-    Exp -->|Analysis| IE
-    IE --> Post["posterior"]
+    IM -.-> IE
+    LF -->|"used by exact Engines"| IE
+    Exp ==>|"Analysis"| IE
+    IE ==> Post
     Post --> Check
     GT --> Check
+
+    classDef definition fill:#fde9c8,stroke:#b26a00,color:#3d2600
+    classDef runnable fill:#cfe3ff,stroke:#1f5fbf,color:#0b2a5c,stroke-width:2px
+    classDef data fill:#d9f2d9,stroke:#2e7d32,color:#123d14
+    classDef check fill:#f3d6f5,stroke:#7b1fa2,color:#3a0f4d
 ```
 
-Dashed arrows: a Definition is made runnable by a Runnable. Solid arrows: what goes in and
-what comes out. The picture shows a Simulated Experiment; in an Actual Experiment the
-Sittings come from people, and there is no Ground Truth. Here the Check compares the
-posterior with the Ground Truth; a Check can also compare any Runnable's output with an
-independent calculation.
+| Colour and shape | Kind | Meaning |
+|---|---|---|
+| orange, rounded | Definition | what we believe: mathematics, cannot be run |
+| blue, box | Runnable | what we run: code, can be Checked |
+| green, slanted | Data | what goes in and comes out |
+| purple, hexagon | Check | a comparison with an independent result |
+
+Thick arrows are the workflow: data into a Runnable, data out. Dashed arrows say which
+Definition a Runnable makes runnable. In an Actual Experiment the top half is replaced
+by people: the Sittings arrive without a Simulator and without a Ground Truth. The Check
+shown compares the posterior with the Ground Truth; a Check can also compare any
+Runnable's output with an independent calculation.
 
 ## Why we need it
 
