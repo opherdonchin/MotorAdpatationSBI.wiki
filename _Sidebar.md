@@ -14,5 +14,7 @@
 **Concepts**
 - [[Concept-vocabulary]]
 - [[Concept-amortized-inference]]
+- [[Concept-summary-networks]]
+- [[Concept-bayesflow-loss-functions]]
 
 **Resources**

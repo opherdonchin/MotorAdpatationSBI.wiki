@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | draft |
+| **Status** | understood |
 
 Background for step C3b of [issue #12](https://github.com/opherdonchin/MotorAdpatationSBI/issues/12): what a BayesFlow posterior network is, what it is trained to do, and how we will know whether to believe it. Terms as in [[Concept-vocabulary]].
 
@@ -29,7 +29,7 @@ The network is shown the Sitting and asked to produce a probability distribution
 \mathbb{E}_{\theta \sim \text{Prior},\ \text{Sitting} \sim \text{Simulator}(\theta)} \left[ -\log q_\phi\left(\theta \mid h_\psi(\text{Sitting})\right) \right]
 ```
 
-as small as possible. (BayesFlow's default inference network, flow matching, minimizes a [[BayesFlow loss functions|different loss function (the actual page name here should be aligned with naming conventions)]] that has the same optimum.)
+as small as possible. (BayesFlow's default inference network, flow matching, minimizes a [[different loss function|Concept-bayesflow-loss-functions]] that has the same optimum.)
 
 ## What it does and does not promise
 
@@ -55,6 +55,7 @@ The project's aim is inference for Models whose likelihood cannot be written dow
 
 - Simulated Experiments for training: [[Code-experiments]].
 - The Simulator and Prior: [[Code-one-state-model]]; the Schedules: [[Code-visuomotor-adaptation-designs]].
+- How the summary network reads a Sitting: [[Concept-summary-networks]]; what the inference network minimizes: [[Concept-bayesflow-loss-functions]].
 - The posterior network itself: step C3b (not yet written).
 
 ## Sources

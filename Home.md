@@ -28,6 +28,8 @@ How we work and how the tooling works. None yet.
 
 - [[Concept-vocabulary]] — the project's terms in plain words.
 - [[Concept-amortized-inference]] — what a BayesFlow posterior network is trained to do, and how it is checked.
+- [[Concept-summary-networks]] — how the transformer and recurrent summary networks read a Sitting, and what choosing one decides.
+- [[Concept-bayesflow-loss-functions]] — what each BayesFlow inference network minimizes; why flow matching's loss is not a log probability.
 
 ## Resources
 

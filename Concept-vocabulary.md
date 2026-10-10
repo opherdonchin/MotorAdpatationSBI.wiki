@@ -38,6 +38,58 @@ An **Analysis** is running an Inference Engine on an Experiment.
 
 Capitalized words are technical terms; lower case is ordinary language.
 
+## The picture
+
+```mermaid
+flowchart TB
+    subgraph DEF["Definitions: what we believe (mathematics, cannot be run)"]
+        direction LR
+        Prior
+        SD["Schedule Design"]
+        Model
+        IM["Inference Method"]
+    end
+    subgraph RUN["Runnables: what we run (code, can be Checked)"]
+        direction LR
+        PS["Prior Sampler"]
+        SG["Schedule Generator"]
+        Sim["Simulator"]
+        LF["Likelihood Function"]
+        IE["Inference Engine"]
+    end
+    subgraph DATA["Data: what happened"]
+        direction LR
+        Theta["parameter values"]
+        Sched["Schedule"]
+        Sit["Sittings"]
+        GT["Ground Truth"]
+        Exp["Experiment"]
+    end
+    Prior -.-> PS
+    SD -.-> SG
+    Model -.-> Sim
+    Model -.-> LF
+    IM -.-> IE
+    PS --> Theta
+    SG --> Sched
+    Theta --> Sim
+    Sched --> Sim
+    Sim --> Sit
+    Sim --> GT
+    Sched --> Exp
+    Sit --> Exp
+    Exp -->|Analysis| IE
+    IE --> Post["posterior"]
+    Post --> Check
+    GT --> Check
+```
+
+Dashed arrows: a Definition is made runnable by a Runnable. Solid arrows: what goes in and
+what comes out. The picture shows a Simulated Experiment; in an Actual Experiment the
+Sittings come from people, and there is no Ground Truth. Here the Check compares the
+posterior with the Ground Truth; a Check can also compare any Runnable's output with an
+independent calculation.
+
 ## Why we need it
 
 The words *model*, *experiment*, *study* and *analysis* were being used loosely, and that
