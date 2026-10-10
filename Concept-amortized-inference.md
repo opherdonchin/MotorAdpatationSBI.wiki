@@ -29,7 +29,7 @@ The network is shown the Sitting and asked to produce a probability distribution
 \mathbb{E}_{\theta \sim \text{Prior},\ \text{Sitting} \sim \text{Simulator}(\theta)} \left[ -\log q_\phi\left(\theta \mid h_\psi(\text{Sitting})\right) \right]
 ```
 
-as small as possible. (BayesFlow's default inference network, flow matching, minimizes a different-looking loss that has the same optimum.)
+as small as possible. (BayesFlow's default inference network, flow matching, minimizes a [[BayesFlow loss functions|different loss function (the actual page name here should be aligned with naming conventions)]] that has the same optimum.)
 
 ## What it does and does not promise
 
