@@ -69,7 +69,6 @@ flowchart TB
     GT[/"Ground Truth"/]:::data
     Exp[/"Experiment: Schedules and Sittings"/]:::data
     IM(["Inference Method"]):::definition
-    LF["Likelihood Function"]:::runnable
     IE["Inference Engine"]:::runnable
     Post[/"posterior"/]:::data
     Check{{"Check"}}:::check
@@ -81,11 +80,9 @@ flowchart TB
     Theta ==> Sim
     Sched ==> Sim
     Model -.-> Sim
-    Model -.-> LF
     Sim ==> Exp
     Sim --> GT
     IM -.-> IE
-    LF -->|"used by exact Engines"| IE
     Exp ==>|"Analysis"| IE
     IE ==> Post
     Post --> Check
