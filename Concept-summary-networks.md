@@ -23,7 +23,7 @@ What follows from this:
 - **Order is not built in.** The network knows that Trial 51 follows Trial 50 only through the position encoding. It has to learn that neighbouring Trials matter.
 - **Any two Trials are one step apart.** Relating Trial 10 to Trial 900 is as easy as relating Trial 10 to Trial 11. That is the transformer's strength, for data with long-range structure.
 - **The cost grows with the square of the length.** Every block computes a weight for every pair of Trials: about 5 million pairs for a Sitting of 2,266 Trials, for each Sitting in the batch. Doubling the length quadruples memory and time. This is why only 4 full-length Sittings fit on our 8 GB graphics card at once.
-- **Padding is handled exactly.** Sittings in a batch must have the same length, so shorter ones are padded with zeros. A mask tells the attention to give padded rows zero weight, so they have no effect at all.
+- **Padding, if used, is handled exactly.** If Sittings of different lengths are put in one batch, the shorter ones are padded with zeros (see *Sittings of different lengths* below). A mask tells the attention to give padded rows zero weight, so they have no effect at all.
 
 `FusionTransformer` is a transformer whose final read-out is steered by a recurrent pass over the Sitting. It costs the same as a transformer, and more.
 
@@ -53,7 +53,7 @@ BayesFlow has two recurrent summary networks, and they differ in ways that matte
 3. A second, "skip" branch: positions are grouped in fours, and another pair of GRUs reads the groups. With a quarter of the steps, this gives old information a shorter way to the end.
 4. The four final states are added and reduced to 12 numbers.
 
-**It takes no padding mask.** If given one, it ignores it without complaint. Padded Trials are read as real Trials on which $p = v = y = 0$, and the forward reading ends only after the padding, which for a short Sitting can be 2,000 Trials of nothing. The work-around is to give it a fourth number on every Trial, 1 for a real Trial and 0 for padding, so that it can *learn* to hold its state through the padding. Nothing guarantees that it does.
+**It takes no padding mask.** If given one, it ignores it without complaint. Padded Trials would be read as real Trials on which $p = v = y = 0$. So this network should be given Sittings without padding.
 
 **`RecurrentNetwork`** (recurrence only):
 
@@ -70,12 +70,23 @@ BayesFlow has two recurrent summary networks, and they differ in ways that matte
 | How a Sitting is read | all pairs of Trials | local windows, then in order | in order |
 | Is Trial order built in? | no (learned from a position tag) | yes | yes |
 | Memory and time | grows with length squared | grows with length | grows with length |
-| Padding | exact (mask) | read as data; can be flagged | exact (mask) |
+| Padding, if used | exact (mask) | read as data | exact (mask) |
 | Full-length Sittings per batch, our computer | 4 | 32 | 32 |
 | Time per training step (batch as above) | 58 ms | 169 ms | 333 ms |
-| Weak point for us | cost; nothing in it resembles the Model | padding; no guarantee | slower; no local windows |
+| Weak point for us | cost; nothing in it resembles the Model | cannot be padded | did not learn in our test (cause unknown) |
 
 Times are from one-off probes on the demo Experiment, padded to 2,266 Trials. A transformer step handles 4 Sittings and a recurrent step 32, so per Sitting the recurrent networks are faster.
+
+## Sittings of different lengths
+
+A trained summary network of any of these kinds takes a Sitting of any length, as it is: none of its weights depend on the number of Trials. The one restriction comes from training. A training batch is a single array, so the Sittings *within one batch* must have the same length. There are two ways to arrange that.
+
+- **Pad.** Put Sittings of any lengths in a batch and fill the shorter ones with zeros up to the longest. The network must then be kept from reading the zeros as data, with a mask (transformer, `RecurrentNetwork`) or not at all (`TimeSeriesNetwork`). With our Schedule Design nearly two thirds of such an array is padding.
+- **One Schedule per batch.** Simulate all the Sittings of a batch on the same Schedule, each with its own parameter values. They have one length, so there is nothing to pad. The next batch has another Schedule and another length. This is how subjects in an Actual Experiment usually are: many people, one Schedule.
+
+We use the second ([decision 0007](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/docs/decisions/0007-summary-network-for-sittings.md), proposed). It changes how the Simulator is run, and nothing about the Model, the Prior or the Schedule Design.
+
+One practical wrinkle: the software that runs the network (JAX) prepares it afresh for every new length, which takes a few seconds. So training Schedules are cut to a multiple of 25 Trials, which keeps the number of distinct lengths small.
 
 ## What is being decided
 
@@ -83,11 +94,11 @@ Three things, which are easy to mistake for one:
 
 1. **How the cost grows with Sitting length.** With a transformer, long Sittings force small batches, or a bigger computer, or shortcuts such as downsampling, which we have ruled out. With a recurrent network, length is nearly free.
 2. **What the network is predisposed to find.** A recurrent network is predisposed to quantities that can be accumulated Trial by Trial, which is what our Models' likelihoods are made of. A transformer is predisposed to nothing in particular and must learn the same from data.
-3. **Whether padding can affect the answer.** With a mask, no. Without one, the same Sitting could give a different posterior depending on how much padding follows it, and we would have to Check that it does not.
+3. **How Sittings of different lengths are brought together in training:** by padding, or by giving each batch one Schedule.
 
-None of the three changes the code around the network: the Simulated Experiment, the adapter, the inference network, the Checks and the saved Inference Engine are the same whichever is used. Swapping one for another is a change of a few lines. What it changes is training time, the largest Sitting we can handle, and how far the result can be trusted on Sittings of unusual length.
+None of the three changes the Model, the Prior, the Schedule Design, the inference network or the Checks. What they change is training time, the largest Sitting we can handle, and whether padding can affect a posterior.
 
-**What is not being decided.** Whether the posterior is right. Any of the three could give a good or a poor posterior; only the Checks (calibration first) say which.
+**What is not being decided.** Whether the posterior is right. Any of these choices could give a good or a poor posterior; only the Checks (calibration first) say which.
 
 ## Building the Model's structure in more deeply
 
