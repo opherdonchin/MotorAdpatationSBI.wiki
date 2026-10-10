@@ -42,6 +42,20 @@ Capitalized words are technical terms; lower case is ordinary language.
 
 The workflow of a Simulated Experiment, read from top to bottom. The Runnables are the spine.
 
+| Colour and shape | Kind | Meaning |
+|---|---|---|
+| orange, rounded | Definition | what we believe: mathematics, cannot be run |
+| blue, box | Runnable | what we run: code, can be Checked |
+| green, slanted | Data | what goes in and comes out |
+| purple, hexagon | Check | a comparison with an independent result |
+
+Thick arrows are the workflow: data into a Runnable, data out. Dashed arrows say which
+Definition a Runnable makes runnable. In an Actual Experiment the top half is replaced
+by people: the Sittings arrive without a Simulator and without a Ground Truth. The Check
+shown compares the posterior with the Ground Truth; a Check can also compare any
+Runnable's output with an independent calculation.
+
+
 ```mermaid
 flowchart TB
     Prior(["Prior"]):::definition
@@ -83,18 +97,6 @@ flowchart TB
     classDef check fill:#f3d6f5,stroke:#7b1fa2,color:#3a0f4d
 ```
 
-| Colour and shape | Kind | Meaning |
-|---|---|---|
-| orange, rounded | Definition | what we believe: mathematics, cannot be run |
-| blue, box | Runnable | what we run: code, can be Checked |
-| green, slanted | Data | what goes in and comes out |
-| purple, hexagon | Check | a comparison with an independent result |
-
-Thick arrows are the workflow: data into a Runnable, data out. Dashed arrows say which
-Definition a Runnable makes runnable. In an Actual Experiment the top half is replaced
-by people: the Sittings arrive without a Simulator and without a Ground Truth. The Check
-shown compares the posterior with the Ground Truth; a Check can also compare any
-Runnable's output with an independent calculation.
 
 ## Why we need it
 
