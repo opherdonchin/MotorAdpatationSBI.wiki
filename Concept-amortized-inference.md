@@ -29,7 +29,9 @@ The network is shown the Sitting and asked to produce a probability distribution
 \mathbb{E}_{\theta \sim \text{Prior},\ \text{Sitting} \sim \text{Simulator}(\theta)} \left[ -\log q_\phi\left(\theta \mid h_\psi(\text{Sitting})\right) \right]
 ```
 
-as small as possible. (BayesFlow's default inference network, flow matching, minimizes a [[different loss function|Concept-bayesflow-loss-functions]] that has the same optimum.)
+as small as possible.
+
+**The loss we use.** That formula is the loss of one kind of inference network, the coupling flow. We use BayesFlow's default, **flow matching**, which minimizes a [[different loss function|Concept-bayesflow-loss-functions]]: a squared error on a velocity, not a log probability. It has the same optimum, the true posterior, so everything above still holds. Two practical differences follow: the loss does not approach zero even for a perfect network, and drawing posterior samples takes many passes through the network.
 
 ## What it does and does not promise
 
