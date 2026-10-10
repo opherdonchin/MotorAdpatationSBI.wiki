@@ -124,7 +124,7 @@ Step C3b trains the first posterior network, and the summary network decides whe
 
 ## Where it appears
 
-- The posterior network: step C3b (not yet written).
+- The posterior network: the notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb) (step C3b, [pull request #24](https://github.com/opherdonchin/MotorAdpatationSBI/pull/24), not yet merged).
 - The Sittings it reads: [[Code-experiments]], [[Code-visuomotor-adaptation-designs]].
 - The Model whose structure it mirrors: [[Code-one-state-model]].
 
