@@ -58,7 +58,7 @@ The project's aim is inference for Models whose likelihood cannot be written dow
 - Simulated Experiments for training: [[Code-experiments]].
 - The Simulator and Prior: [[Code-one-state-model]]; the Schedules: [[Code-visuomotor-adaptation-designs]].
 - How the summary network reads a Sitting: [[Concept-summary-networks]]; what the inference network minimizes: [[Concept-bayesflow-loss-functions]].
-- The posterior network itself: step C3b (not yet written).
+- The posterior network itself: [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb) ([pull request #24](https://github.com/opherdonchin/MotorAdpatationSBI/pull/24), not yet merged).
 
 ## Sources
 

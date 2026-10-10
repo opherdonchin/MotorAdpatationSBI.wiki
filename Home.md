@@ -30,6 +30,8 @@ How we work and how the tooling works. None yet.
 - [[Concept-amortized-inference]] — what a BayesFlow posterior network is trained to do, and how it is checked.
 - [[Concept-summary-networks]] — how the transformer and recurrent summary networks read a Sitting, and what choosing one decides.
 - [[Concept-bayesflow-loss-functions]] — what each BayesFlow inference network minimizes; why flow matching's loss is not a log probability.
+- [[Concept-flow-matching]] — how the inference network turns a summary into posterior draws, what the velocity it learns is, and what its loss does and does not say.
+- [[Concept-bayesflow-make-simulator]] — how BayesFlow asks our code for batches of Sittings, and the shapes it gets back.
 
 ## Resources
 

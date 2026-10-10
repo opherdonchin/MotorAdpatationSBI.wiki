@@ -16,5 +16,7 @@
 - [[Concept-amortized-inference]]
 - [[Concept-summary-networks]]
 - [[Concept-bayesflow-loss-functions]]
+- [[Concept-flow-matching]]
+- [[Concept-bayesflow-make-simulator]]
 
 **Resources**

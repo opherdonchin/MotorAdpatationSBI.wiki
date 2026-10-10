@@ -21,26 +21,29 @@ the one written on [[Concept-amortized-inference]]. Sampling is one pass through
 
 ### Flow matching: a velocity (what we use)
 
-Flow matching represents the distribution by a *motion*. Imagine a cloud of points drawn from a standard normal, each moving for one unit of time, so that at the end the cloud has the shape of the posterior. The network $u$ gives the velocity of a point: where it is, at what time, and for which Sitting.
-
-Training needs no simulation of the motion. For each training pair, draw a noise point $z$ from the standard normal and a time $t$ between 0 and 1, place a point on the straight line from the noise to the true parameters, and ask the network for the velocity of that line:
+Flow matching represents the distribution by a *motion*. Draws are made by starting from random noise points and moving them for one unit of time; the network gives the velocity at each place and time, for a given Sitting. With the right velocity, the cloud of noise points ends with the shape of the posterior. Training asks the network to match the velocities of straight lines from noise points to true parameter values:
 
 ```math
 x_t = (1 - t)\, z + t\, \theta, \qquad \text{loss} = \left\lVert u(x_t,\ t,\ s) - (\theta - z) \right\rVert^2
 ```
 
-Many straight lines pass through the same point at the same time, and the network can only give one answer there, so the best it can do is their average. The result that makes the method work (Lipman et al., 2023) is that moving the noise cloud with that *average* velocity carries it exactly onto the posterior.
+What these velocities are, why matching single lines teaches the right average, and what the loss value does and does not say about the quality of the draws has its own page: **[[Concept-flow-matching]]**. Two consequences to carry from it:
 
-Two consequences we will meet:
-
-- **The loss is a squared error, not a log probability.** Its value says little by itself: it does not go to zero for a perfect network (the lines really do cross), and it cannot be compared with the loss of a coupling flow. What can be read from it is whether it has stopped falling and whether the validation loss follows the training loss.
-- **Sampling costs many passes.** Drawing from the posterior means following the motion from time 0 to 1 by solving a differential equation, which takes many evaluations of the network for every draw. This is why the Checks take minutes although one evaluation takes a fraction of a millisecond.
-
-(In BayesFlow, parameters are moved to unbounded scales and standardized before any of this, and $t$ is drawn somewhat more often near 0 than near 1.)
+- **The loss is a squared error, not a log probability.** It does not go to zero for a perfect network, and its level is not a grade of the posterior. What can be read from it is whether it has stopped falling.
+- **Sampling costs many passes**, because drawing means following the motion step by step.
 
 ### Diffusion model: the noise
 
-A diffusion model also moves a noise cloud onto the posterior, along a curved, noisy path instead of straight lines. Training adds a random amount of noise to the true parameters and asks the network to say what noise was added; the loss is the squared error of that guess. It is the same family as flow matching, with the same two consequences, and is recommended when there are very many parameters.
+A diffusion model is the same idea with a different journey. Read [[Concept-flow-matching]] first; only the differences are given here.
+
+- **The scaffolding.** Instead of straight lines from noise to $\theta$, take a true $\theta$ and blend it with noise: $x_t = \alpha_t\, \theta + \sigma_t\, z$, with little noise at one end of the time axis and nothing but noise at the other. (Flow matching is the case $\alpha_t = t$, $\sigma_t = 1 - t$.)
+- **What the network outputs.** Given the blend $x_t$, the noise level and the summary $s$, the network guesses the noise $z$ that was mixed in. The loss is the squared error of that guess, $\lVert \hat z(x_t, t, s) - z \rVert^2$.
+- **Why that is enough.** Many combinations of $\theta$ and $z$ give the same blend, so, exactly as with the crossing lines, the best possible single answer is the *average* noise at that place. Knowing the average noise at every place and noise level is the same as knowing which way to nudge a point to make it look more like a posterior draw. Sampling starts from pure noise and applies those nudges step by step, from the noisy end to the clean end.
+- **What the loss means.** As for flow matching: a floor that no network can remove (blends that could have come from many different noises) plus the network's error; only the sum is seen.
+
+(BayesFlow's diffusion model can be asked for the noise or for one of several equivalent quantities; its default is a particular mix of the noise and $\theta$. They carry the same information.)
+
+It has the same two consequences as flow matching and is recommended when there are very many parameters.
 
 ### Consistency model: the end point directly
 
@@ -70,7 +73,8 @@ It also matters for the next step. A *likelihood ratio* network (step C3c) is tr
 
 - The principle these losses share: [[Concept-amortized-inference]].
 - The other network, which reads the Sitting: [[Concept-summary-networks]].
-- The posterior network: step C3b (not yet written).
+- Flow matching in full: [[Concept-flow-matching]].
+- The posterior network: [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb).
 
 ## Sources
 
