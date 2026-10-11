@@ -1,6 +1,6 @@
 | | |
 |---|---|
-| **Kind** | concept |
+| **Kind** | understood |
 | **Status** | draft |
 
 What BayesFlow actually minimizes when it trains a posterior network, for each kind of inference network it offers. It follows [[Concept-amortized-inference]], which states the principle with one loss; this page says which loss each network really uses and why they lead to the same place. Described from the source of BayesFlow 2.0.14, the pinned version.
