@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | draft |
+| **Status** | understood |
 | **Covers** | `src/motor_sbi/experiments.py` |
 | **As of** | `a9c7f3d` |
 
