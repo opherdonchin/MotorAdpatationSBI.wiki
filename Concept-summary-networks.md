@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | draft |
+| **Status** | understood |
 
 Background for step C3b of [issue #12](https://github.com/opherdonchin/MotorAdpatationSBI/issues/12): how BayesFlow's summary networks read a Sitting, how the transformer and the recurrent kinds differ, and what is being decided when we pick one. It follows [[Concept-amortized-inference]]; terms as in [[Concept-vocabulary]]. Described from the source of BayesFlow 2.0.14, the pinned version.
 
