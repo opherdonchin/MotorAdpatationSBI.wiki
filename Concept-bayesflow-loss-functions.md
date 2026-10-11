@@ -1,7 +1,7 @@
 | | |
 |---|---|
-| **Kind** | understood |
-| **Status** | draft |
+| **Kind** | concept |
+| **Status** | understood |
 
 What BayesFlow actually minimizes when it trains a posterior network, for each kind of inference network it offers. It follows [[Concept-amortized-inference]], which states the principle with one loss; this page says which loss each network really uses and why they lead to the same place. Described from the source of BayesFlow 2.0.14, the pinned version.
 
@@ -74,7 +74,7 @@ It also matters for the next step. A *likelihood ratio* network (step C3c) is tr
 - The principle these losses share: [[Concept-amortized-inference]].
 - The other network, which reads the Sitting: [[Concept-summary-networks]].
 - Flow matching in full: [[Concept-flow-matching]].
-- The posterior network: [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb).
+- The posterior network: [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/notebooks/one_state_posterior.ipynb).
 
 ## Sources
 

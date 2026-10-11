@@ -58,7 +58,20 @@ The test Experiment does not go through the simulator object at all: it is made 
 ### Forms of `make_simulator` we do not use
 
 - **`is_batched=False`** (the default): BayesFlow calls the function `n` times, once per case, and stacks the results. Each Sitting would then get its own Schedule and length, and the stacking would fail.
-- **A list of functions**, typically a prior and an observation model, where each function's outputs are passed by name to the next. This is BayesFlow's usual style. We do not use it because our `simulate_experiment` already does prior, Schedule and simulation together, and is what decides that the Sittings of a batch share a Schedule.
+- **A list of functions**, typically a prior and an observation model, where each function's outputs are passed by name to the next. This is BayesFlow's usual style. Why we give it one function instead is the next section.
+
+### Prior and Simulator: separate in the Model, joined before BayesFlow
+
+Two different things are true, at two levels.
+
+**In our code the Prior Sampler and the Simulator are separate functions.** A Model module provides `sample_prior(rng, size, prior)`, which draws parameter values, and `simulate_sitting(rng, theta, schedule)`, which turns one set of parameter values and one Schedule into a Sitting ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0006-models-tasks-and-designs.md); [[Code-one-state-model]]). They are separate because the Simulator has to work with parameter values from anywhere: a different Prior, fixed values in a test, or draws from a posterior when we come to simulate what a fitted Model predicts.
+
+**BayesFlow is given the two already joined, as one function.** `sample_batch` calls `simulate_experiment` ([[Code-experiments]]), which calls the Prior Sampler, the Schedule Generator and the Simulator in turn. We could have handed BayesFlow the two functions as a list. We did not, for two reasons:
+
+- **The Schedule comes in between, and BayesFlow's list has no place for it.** A Sitting needs parameter values *and* a Schedule, and the Schedule must be drawn once and shared by all the Sittings of a batch. In the list form BayesFlow decides how the functions are called for a batch; doing it ourselves in one function is what lets us say "one Schedule, `n` parameter draws, `n` Sittings".
+- **One route for all simulated data.** The test Experiment is made by `simulate_experiment` too. Training batches and test Sittings therefore come from the same code, with the same Prior, Schedule Design and Simulator, and cannot drift apart.
+
+Nothing is lost by this for a posterior network: BayesFlow never needs the Prior on its own, only pairs of parameter values and Sittings.
 
 ## Why we need it
 
@@ -66,7 +79,7 @@ It is the one point where BayesFlow's training loop meets our Simulator. The sha
 
 ## Where it appears
 
-- The notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb), step 1 (`#[sample-batch]`, `#[make-simulator]`) and step 4 (`#[fit]`).
+- The notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/notebooks/one_state_posterior.ipynb), step 1 (`#[sample-batch]`, `#[make-simulator]`) and step 4 (`#[fit]`).
 - The function underneath: `simulate_experiment`, [[Code-experiments]].
 - What reads the arrays: [[Concept-summary-networks]].
 

@@ -43,7 +43,7 @@ What is recurrent is the state $h$: the output of $f$ at one Trial is an input o
 - **The state is the network's memory.** At Trial $t$ the network has no access to earlier Trials except through $h_{t-1}$. Anything about the past that will matter later has to be kept in those 128 numbers. Nobody tells the network what to keep; training shapes $f$ so that what is kept helps predict the parameters.
 - **A pass** is one run of this from one end of the Sitting to the other. What a pass produces, for our purposes, is the state after the last Trial it read, $h_T$: 128 numbers that summarize the whole Sitting as seen in that order. A *forward* pass reads Trial 1 first and Trial $T$ last. A *backward* pass reads Trial $T$ first and Trial 1 last, and its final state is the one after Trial 1.
 
-BayesFlow's $f$ is a **GRU** ([[gated recurrent unit|Concept-gru]], page not yet written). Its special feature is a set of learned "gates" that decide, at each Trial, how much of the old state to keep and how much to overwrite. The gates are what let it remember something for hundreds of Trials; a plain $f$ tends to lose it much sooner.
+BayesFlow's $f$ is a **GRU** ([[gated recurrent unit|Concept-gru]]). Its special feature is a set of learned "gates" that decide, at each Trial, how much of the old state to keep and how much to overwrite. The gates are what let it remember something for hundreds of Trials; a plain $f$ tends to lose it much sooner.
 
 What follows from this:
 
@@ -103,7 +103,7 @@ A trained summary network of any of these kinds takes a Sitting of any length, a
 - **Pad.** Put Sittings of any lengths in a batch and fill the shorter ones with zeros up to the longest. The network must then be kept from reading the zeros as data, with a mask (transformer, `RecurrentNetwork`) or not at all (`TimeSeriesNetwork`). With our Schedule Design nearly two thirds of such an array is padding.
 - **One Schedule per batch.** Simulate all the Sittings of a batch on the same Schedule, each with its own parameter values. They have one length, so there is nothing to pad. The next batch has another Schedule and another length. This is how subjects in an Actual Experiment usually are: many people, one Schedule.
 
-We use the second ([decision 0007](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/docs/decisions/0007-summary-network-for-sittings.md), proposed). It changes how the Simulator is run, and nothing about the Model, the Prior or the Schedule Design.
+We use the second ([decision 0007](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/decisions/0007-summary-network-for-sittings.md)). It changes how the Simulator is run, and nothing about the Model, the Prior or the Schedule Design.
 
 One practical wrinkle: the software that runs the network (JAX) prepares it afresh for every new length, which takes a few seconds. So training Schedules are cut to a multiple of 25 Trials, which keeps the number of distinct lengths small.
 
@@ -155,7 +155,7 @@ Step C3b trains the first posterior network, and the summary network decides whe
 ## Where it appears
 
 - What happens to the 12 summary numbers next: [[Concept-flow-matching]]. How batches are asked for: [[Concept-bayesflow-make-simulator]].
-- The posterior network: the notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/sbi/one-state-posterior/notebooks/one_state_posterior.ipynb) (step C3b, [pull request #24](https://github.com/opherdonchin/MotorAdpatationSBI/pull/24), not yet merged).
+- The posterior network: the notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/notebooks/one_state_posterior.ipynb) (step C3b, [pull request #24](https://github.com/opherdonchin/MotorAdpatationSBI/pull/24)); code page [[Code-one-state-posterior]].
 - The Sittings it reads: [[Code-experiments]], [[Code-visuomotor-adaptation-designs]].
 - The Model whose structure it mirrors: [[Code-one-state-model]].
 
