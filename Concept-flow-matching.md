@@ -24,6 +24,56 @@ Like MCMC, flow matching does not give a formula for the posterior. It gives **d
 
 So the MCMC picture fits in one respect and not in another. It fits in that draws are produced by many small steps of a rule. It does not fit in that there is no chain: no stationary distribution, no accept or reject, no convergence to wait for. A particle is carried from a draw of a standard normal to a draw of the posterior in a fixed time. The nearest MCMC relative is Langevin dynamics; section 7 says how the two are related.
 
+### First, a case where everything can be written down
+
+Take one parameter, and suppose the posterior for this Sitting happens to be normal:
+
+```math
+\theta \mid s \sim \mathcal N(m,\ \sigma^2)
+```
+
+Here $m$ and $\sigma$ depend on the Sitting, and nobody knows them. We want a rule that turns a standard normal number $z$ into a draw from this posterior. For a normal posterior the rule is obvious: **shift and scale**, $\theta = m + \sigma z$. Flow matching arrives at exactly this rule, by a route that never needs $m$, $\sigma$, or the fact that the posterior is normal. The route has three steps, and the sections below are these three steps in general.
+
+**Step 1: say what distribution a particle should have at each time.** Mix the noise and the parameter, $x_t = (1 - t) z + t \theta$. At $t = 0$ this is $z$; at $t = 1$ it is $\theta$. In between it is normal with
+
+```math
+x_t \sim \mathcal N\left(t m,\ w_t^2\right), \qquad w_t^2 = (1 - t)^2 + t^2 \sigma^2
+```
+
+So the mean slides from 0 to $m$ and the standard deviation from 1 to $\sigma$.
+
+**Step 2: find the velocity that moves particles so that they keep that distribution.** It is the regression of $\theta - z$ on $x_t$. Everything here is jointly normal, so the regression is a straight line in $x$:
+
+```math
+v^{*}(x,\ t) = m + \frac{t \sigma^2 - (1 - t)}{w_t^2}\ (x - t m)
+```
+
+**Step 3: follow it.** A particle that starts at $z$ and moves with this velocity is at
+
+```math
+x(t) = t m + w_t\ z
+```
+
+at time $t$ (differentiate it to check). At $t = 0$ that is $z$. At $t = 1$ it is $m + \sigma z$: shift and scale.
+
+With $m = 2$ and $\sigma = 0.5$:
+
+| Start $z$ | Position at $t = 0.5$ | End, $t = 1$ | $m + \sigma z$ |
+|---|---|---|---|
+| $-1$ | 0.44 | 1.5 | 1.5 |
+| 0 | 1.00 | 2.0 | 2.0 |
+| 1 | 1.56 | 2.5 | 2.5 |
+
+A thousand starting points drawn from the standard normal end as a thousand draws from $\mathcal N(2, 0.5^2)$.
+
+**So how does the network do its work?** In this case, three things happen.
+
+1. The summary network computes numbers $s$ from the Sitting that are enough to know $m$ and $\sigma$.
+2. The inference network computes the velocity above from $x$, $t$ and $s$. It is never told $m$ or $\sigma$. It is trained by regression: for each simulated pair of a parameter value $\theta$ and its Sitting, pick a random $z$ and $t$, form $x_t$, and ask the network to predict $\theta - z$ from $(x_t, t, s)$. The least-squares answer to that question is the formula of step 2, with the right $m$ and $\sigma$ for every $s$. Nothing else about the posterior is ever supplied.
+3. To draw, we start particles at random $z$ and move them by the network's velocity. That applies the shift and the scale.
+
+When the posterior is not normal (skewed, bounded, with dependence between parameters), nothing changes in the procedure. The velocity is then no longer a straight line in $x$, and the map from $z$ to $\theta$ is a nonlinear reshaping in place of a shift and scale. That generality is what the machinery buys: one regression, whatever the posterior's shape.
+
 ### 2. A path of distributions from the normal to the posterior
 
 Fix a Sitting, with summary $s$. Define three random variables:
