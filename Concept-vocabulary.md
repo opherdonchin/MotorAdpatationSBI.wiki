@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | draft |
+| **Status** | understood |
 
 This page summarizes the project's vocabulary in plain words. The authoritative
 definitions are in [docs/glossary.md](https://github.com/opherdonchin/MotorAdpatationSBI/blob/main/docs/glossary.md);
