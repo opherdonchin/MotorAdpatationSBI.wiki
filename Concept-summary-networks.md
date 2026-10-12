@@ -7,7 +7,7 @@ Background for step C3b of [issue #12](https://github.com/opherdonchin/MotorAdpa
 
 ## The idea
 
-**The job.** A Sitting is a table with one row per Trial (the perturbation $p_t$, the vision flag $v_t$ and the movement $y_t$) and anywhere from about 200 to over 2,000 rows. The inference network needs a short vector of fixed size (we use 12 numbers). The summary network turns the one into the other. The choice of summary network is a choice of *how a sequence is read*, and there are two basic ways.
+**The job.** A Sitting is a table with one row per Trial (the perturbation $p_t$, the vision flag $v_t$ and the error $y_t$) and anywhere from about 200 to over 2,000 rows. The inference network needs a short vector of fixed size (we use 12 numbers). The summary network turns the one into the other. The choice of summary network is a choice of *how a sequence is read*, and there are two basic ways.
 
 ### Reading everything at once: the transformer
 
@@ -48,7 +48,7 @@ BayesFlow's $f$ is a **GRU** ([[gated recurrent unit|Concept-gru]]). Its special
 What follows from this:
 
 - **Order is built in.** The network cannot see Trial 51 without having passed through Trial 50.
-- **It has the shape of our Model, and of a Kalman filter.** Our Model is itself a recursion: the plan on the next Trial depends on the plan and the error on this one. The exact likelihood of a Sitting is computed by a Kalman filter, which is again a recursion: it carries a predicted plan and its uncertainty from Trial to Trial, and adds up how surprising each movement was. A Kalman filter *is* a recurrent network whose $f$ somebody wrote by hand for known parameter values. So everything a Sitting says about the parameters can, in principle, be accumulated in a running state. That is not true of every kind of data, and it is the main reason to expect this kind of network to suit us.
+- **It has the shape of our Model, and of a Kalman filter.** Our Model is itself a recursion: the plan on the next Trial depends on the plan and the error on this one. The exact likelihood of a Sitting is computed by a Kalman filter, which is again a recursion: it carries a predicted plan and its uncertainty from Trial to Trial, and adds up how surprising each error was. A Kalman filter *is* a recurrent network whose $f$ somebody wrote by hand for known parameter values. So everything a Sitting says about the parameters can, in principle, be accumulated in a running state. That is not true of every kind of data, and it is the main reason to expect this kind of network to suit us.
 - **The cost grows in proportion to the length.** One update per Trial. Doubling the length doubles memory and time. A batch of 32 full-length Sittings fits easily.
 - **Far-apart Trials are far apart.** Whatever the network learns in the first Block has to survive every later update of the state to reach the summary. The gates make that possible but not guaranteed. BayesFlow softens this by reading the Sitting in both directions, so that every Trial is near the end of one pass.
 
@@ -146,7 +146,7 @@ and each term depends on the past only through a state of fixed size (for our Mo
 - every simulated Sitting gives hundreds of training examples (its Trials) instead of one;
 - what is learned is a likelihood, which is what hierarchical analyses need (see [issue #23](https://github.com/opherdonchin/MotorAdpatationSBI/issues/23)).
 
-The difficulty is the hidden state. The movements alone are not a recursion: $y_t$ depends on the whole past, through the plan $x_t$ that nobody observes. So the one-Trial network needs a summary of the past as input, and learning that summary is again a recurrent network's job. This is the harder, more interesting problem, and the reason for doing the whole-Sitting posterior first: it is the standard method, and it tells us what the data can identify before we build anything new.
+The difficulty is the hidden state. The errors alone are not a recursion: $y_t$ depends on the whole past, through the plan $x_t$ that nobody observes. So the one-Trial network needs a summary of the past as input, and learning that summary is again a recurrent network's job. This is the harder, more interesting problem, and the reason for doing the whole-Sitting posterior first: it is the standard method, and it tells us what the data can identify before we build anything new.
 
 ## Why we need it
 

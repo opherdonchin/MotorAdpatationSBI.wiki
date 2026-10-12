@@ -11,7 +11,7 @@
 
 The first piece of the framework: it makes, saves and loads Experiments for any Model.
 
-- **`simulate_experiment(rng, model, prior, schedule_generator, schedule_design, n_sittings, n_sittings_per_schedule=1)`** gives each Sitting its own parameter values (from the Model's Prior Sampler), a Schedule (from the Schedule Generator) and its movements (from the Model's Simulator). It returns the Sittings and, separately, their Ground Truth.
+- **`simulate_experiment(rng, model, prior, schedule_generator, schedule_design, n_sittings, n_sittings_per_schedule=1)`** gives each Sitting its own parameter values (from the Model's Prior Sampler), a Schedule (from the Schedule Generator) and its Observations (from the Model's Simulator). It returns the Sittings and, separately, their Ground Truth.
   - By default every Sitting has its own Schedule.
   - With `n_sittings_per_schedule=k`, a new Schedule is drawn only every `k` Sittings, so successive groups of `k` Sittings share one. Each Sitting still has its own parameter values.
 - **`save_experiment`** writes an Experiment to a folder; **`load_sittings`** and **`load_ground_truth`** read it back.
@@ -20,7 +20,7 @@ The first piece of the framework: it makes, saves and loads Experiments for any 
 
 - **It knows no Model.** It uses only the names every Model module provides ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/a9c7f3d/docs/decisions/0006-models-tasks-and-designs.md)), and the Schedule Generator is handed to it as an argument. A test runs it on a made-up one-parameter Model.
 - **Sittings that share a Schedule,** [L121-L130](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/src/motor_sbi/experiments.py#L121-L130). Sittings on one Schedule have the same length, so they stack into one array without padding. That is how the posterior network is trained (32 Sittings per Schedule) and tested (10 per Schedule): [[Code-one-state-posterior]], and *Sittings of different lengths* in [[Concept-summary-networks]].
-- **Three random streams,** [L121](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/src/motor_sbi/experiments.py#L121): parameters, Schedules and movements each get their own, so changing the Schedule Design does not change the parameter draws.
+- **Three random streams,** [L121](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/src/motor_sbi/experiments.py#L121): parameters, Schedules and the Simulator's noise each get their own, so changing the Schedule Design does not change the parameter draws.
 - **Ground Truth apart.** A Sitting holds only Conditions and Observations. The parameter values and hidden states go into a separate list, and on disk into a separate file, so that an Analysis cannot see them by accident.
 - **On disk,** [docstring, L7-L49](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/src/motor_sbi/experiments.py#L7-L49): a folder with three files.
   - `sittings.npz` is one long table with a row per Trial.
