@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | draft |
+| **Status** | needs-revision |
 
 How our inference network produces draws from the posterior $p(\theta \mid s)$ of the parameters $\theta$ given the summary $s$ of a Sitting, stated in terms of distributions, and compared with Markov chain Monte Carlo (MCMC). It follows [[Concept-amortized-inference]]. The other kinds of inference network are on [[Concept-bayesflow-loss-functions]]. Described from the source of BayesFlow 2.0.14, the pinned version.
 

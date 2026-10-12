@@ -1,6 +1,7 @@
 **[[Home]]** · **[[Status board|Status-board]]**
 
 **Guides**
+- [[Guide-one-state-model]]
 
 **Process**
 
@@ -14,6 +15,7 @@
 
 **Concepts**
 - [[Concept-vocabulary]]
+- [[Concept-two-state-model]]
 - [[Concept-amortized-inference]]
 - [[Concept-summary-networks]]
 - [[Concept-gru]]

@@ -5,6 +5,8 @@
 | **Covers** | `src/motor_sbi/experiments.py` |
 | **As of** | `ea6ad74` |
 
+*One of the descriptions of the one-state Model (simulating and storing Experiments). How they fit together: [[Guide-one-state-model]].*
+
 ## What it does
 
 The first piece of the framework: it makes, saves and loads Experiments for any Model.

@@ -5,6 +5,8 @@
 | **Covers** | `src/models/one_state.py` |
 | **As of** | `042f451` |
 
+*One of the descriptions of the one-state Model (the Prior Sampler and the Simulator). How they fit together: [[Guide-one-state-model]].*
+
 ## What it does
 
 An implementation of [the one-state Model of visuomotor adaptation](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/models/one_state.md) (van der Vliet et al. 2018; [decision 0005](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0005-one-state-model-published-form.md)) as code.

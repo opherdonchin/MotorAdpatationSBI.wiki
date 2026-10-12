@@ -3,11 +3,13 @@
 | **Kind** | code |
 | **Status** | draft |
 | **Covers** | `notebooks/one_state_posterior.ipynb` |
-| **As of** | `ea6ad74` |
+| **As of** | `eb5e66b` |
+
+*One of the descriptions of the one-state Model (the notebook that uses the other three). How they fit together: [[Guide-one-state-model]].*
 
 ## What it does
 
-The finalized notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/notebooks/one_state_posterior.ipynb) trains and checks our first Inference Engine, `posterior_random_blocks`: a BayesFlow posterior network that takes one Sitting of the one-state Model, at its full length, and gives draws from the posterior of `(A, B, sigma_eta, sigma_epsilon)`.
+The finalized notebook [one_state_posterior.ipynb](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/notebooks/one_state_posterior.ipynb) trains and checks our first Inference Engine, `posterior_random_blocks`: a BayesFlow posterior network that takes one Sitting of the one-state Model, at its full length, and gives draws from the posterior of `(A, B, sigma_eta, sigma_epsilon)`.
 
 It runs top to bottom in about 1.3 hours on an 8 GB graphics card, nearly all of it training. It is organized as nine steps, each of which says what it takes, does and gives.
 
@@ -23,7 +25,7 @@ It runs top to bottom in about 1.3 hours on an 8 GB graphics card, nearly all of
 | 8. Checks 2 to 4 | `#[check-diagnostics]`, `#[check-offset]`, `#[check-length]` | draws, true values | calibration, recovery, contraction; offset and coverage; by Sitting length |
 | 9. Use | `#[example]` | Engine, one Sitting | the joint posterior for that Sitting |
 
-The result, in the notebook's `#[results]` and on the [model page](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/docs/models/one_state.md): all four parameters are recovered well and calibration passes, narrowly for `B`.
+The result, in the notebook's `#[results]` and on the [model page](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/docs/models/one_state.md): all four parameters are recovered well and calibration passes, narrowly for `B`.
 
 ## How and why
 
@@ -31,8 +33,9 @@ The result, in the notebook's `#[results]` and on the [model page](https://githu
 - **Training Schedules are cut to a multiple of 25 Trials.** JAX compiles the training step again for every new array shape, which takes about 4.5 seconds against 0.12 for a step. Cutting limits the number of distinct lengths. Test Schedules are not cut.
 - **Training Sittings are simulated as needed and never saved.** Every training step gets a fresh batch (`fit_online`), 960,000 Sittings in all, none used twice. This is why there is no overfitting to look for.
 - **The adapter** names what goes where. `p`, `v` and `y` become one array for the summary network. The parameters become one array for the inference network, after `A` and `B` are moved from (0, 1) and the two noises from (0, ∞) to unbounded scales. BayesFlow undoes these moves when it returns draws.
-- **The two networks** are BayesFlow's at their base size: a `TimeSeriesNetwork` giving 12 summary numbers ([[Concept-summary-networks]]) and a flow-matching network ([[Concept-flow-matching]]). The choice is [decision 0007](https://github.com/opherdonchin/MotorAdpatationSBI/blob/ea6ad74/docs/decisions/0007-summary-network-for-sittings.md).
+- **The two networks** are BayesFlow's at their base size: a `TimeSeriesNetwork` giving 12 summary numbers ([[Concept-summary-networks]]) and a flow-matching network ([[Concept-flow-matching]]). The choice is [decision 0007](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/docs/decisions/0007-summary-network-for-sittings.md).
 - **The test Experiment goes by way of the disk.** It is simulated, saved, and loaded again the way an Actual Experiment would be, so the Engine sees only Sittings, and only the Checks read the true values.
+- **Each Check says what was seen.** After the output of each Check, and of the example, a cell headed *What we saw* (`[saw-training]`, `[saw-diagnostics]`, `[saw-offset]`, `[saw-length]`, `[saw-example]`) says where to look in the output, what the run showed, and the verdict. These cells are written by hand for one run and must be rewritten when the notebook is run again.
 - **The Checks** are BayesFlow's default diagnostics, plus one small table of our own (`#[check-offset]`) that says how large a calibration failure is and in which direction.
 
 ## How it fits the larger project

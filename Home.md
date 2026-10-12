@@ -10,7 +10,9 @@ edits them. A page is `understood` only when Opher says so.
 
 ## Guides
 
-Reading paths through the pages. None yet.
+Reading paths through the pages.
+
+- [[Guide-one-state-model]] — the descriptions of the one-state Model, how they relate, and a reading order.
 
 ## Process
 
@@ -28,6 +30,7 @@ How we work and how the tooling works. None yet.
 ## Concepts
 
 - [[Concept-vocabulary]] — the project's terms in plain words.
+- [[Concept-two-state-model]] — the two-state Model: why it does not contain the one-state Model, how its parameters are represented, how its Prior keeps the states apart.
 - [[Concept-amortized-inference]] — what a BayesFlow posterior network is trained to do, and how it is checked.
 - [[Concept-summary-networks]] — how the transformer and recurrent summary networks read a Sitting, and what choosing one decides.
 - [[Concept-bayesflow-loss-functions]] — what each BayesFlow inference network minimizes; why flow matching's loss is not a log probability.

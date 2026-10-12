@@ -1,9 +1,9 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | understood |
+| **Status** | needs-review |
 | **Covers** | `.github/skills/scripts/wiki_status.py`, `.github/skills/scripts/session_context.sh`, `.claude/settings.json` |
-| **As of** | `1534c15` |
+| **As of** | `eb5e66b` |
 
 ## What it does
 
@@ -28,25 +28,35 @@ the process is text that an agent reads and follows.
 A wiki page describes itself in a small table at its top: its kind, its status and, for
 code pages, the files it covers and the commit on `main` that it describes (`As of`).
 
-1. **Reading the table** ([parse_header, L37-L52](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L37-L52)). Rows of
+1. **Reading the table** ([parse_header, L42-L57](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L42-L57)). Rows of
    the form `| **Key** | value |` are collected until the first heading. Stopping there
    means a table further down the page cannot be mistaken for the header.
-2. **Measuring change** ([lines_changed, L71-L79](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L71-L79)). For a
+2. **Measuring change** ([lines_changed, L76-L84](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L76-L84)). For a
    code page, the script asks git for the lines added and deleted in the covered files
    between the page's `As of` commit and a reference, and adds them up. The reference
    is `origin/main` unless `--ref` says otherwise
-   ([L211-L215](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L211-L215)), because pages describe `main`.
-3. **The staleness rule** ([L124-L135](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L124-L135)). A code page is
+   ([L252-L256](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L252-L256)), because pages describe `main`.
+3. **The staleness rule** ([L129-L140](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L129-L140)). A code page is
    stale when more than `threshold` lines changed (10 by default) or a covered file no
    longer exists. A `stub` is never stale: there is nothing written to go out of date.
-4. **Problems are reported, not hidden** ([L107-L123](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L116-L132)).
+4. **Problems are reported, not hidden** ([L112-L128](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L112-L128)).
    A page with no header, an unknown status, a code page without `Covers` or `As of`,
    or a commit git does not know is listed as a problem, and the script exits with
-   status 1 ([L245](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L245)).
-5. **Writing** ([main, L207-L245](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L207-L245)). Only with `--write`:
+   status 1 ([L287](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L287)).
+5. **Writing** ([main, L248-L287](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L248-L287)). Only with `--write`:
    stale pages get their `Status` row rewritten
-   ([set_status, L140-L149](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L140-L149)) and the board is regenerated
-   ([render_board, L152-L182](https://github.com/opherdonchin/MotorAdpatationSBI/blob/1534c15/.github/skills/scripts/wiki_status.py#L152-L182)).
+   ([set_status, L164-L173](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L164-L173)) and the board is regenerated
+   ([render_board, L176-L216](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L176-L216)).
+
+6. **Pages that are linked and not written** ([not_written, L145-L161](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L145-L161)).
+   The script collects every wiki link (a page name in double square brackets) whose page does not exist and lists
+   it on the board under `not-written`, with the pages that link to it. A page that is
+   only proposed in a pull request cannot be found this way and is not listed.
+
+The statuses the script accepts are `stale`, `needs-revision`, `needs-review`, `stub`,
+`draft` and `understood` ([L33](https://github.com/opherdonchin/MotorAdpatationSBI/blob/eb5e66b/.github/skills/scripts/wiki_status.py#L33)).
+`needs-revision` (added in [pull request #27](https://github.com/opherdonchin/MotorAdpatationSBI/pull/27)) marks a page that was read
+and did not do its job; the script treats it like any other status.
 
 Why count lines, when a smarter measure is possible? It is simple and visible. The
 number appears on the Status board, so the reviewer can judge for themselves.

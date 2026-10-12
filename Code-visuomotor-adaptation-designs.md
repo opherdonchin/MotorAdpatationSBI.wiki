@@ -5,6 +5,8 @@
 | **Covers** | `src/designs/visuomotor_adaptation_task.py`, `src/designs/visuomotor_adaptation_experiment.py` |
 | **As of** | `042f451` |
 
+*One of the descriptions of the one-state Model (the Task and the Schedule Generator). How they fit together: [[Guide-one-state-model]].*
+
 ## What it does
 
 Everything specific to the visuomotor adaptation Task rather than to a Model ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0006-models-tasks-and-designs.md)).
