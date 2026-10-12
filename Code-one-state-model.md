@@ -7,7 +7,7 @@
 
 ## What it does
 
-The one-state Model of visuomotor adaptation (van der Vliet et al. 2018; [decision 0005](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0005-one-state-model-published-form.md)) as code.
+An implementation of [the one-state Model of visuomotor adaptation](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/models/one_state.md) (van der Vliet et al. 2018; [decision 0005](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0005-one-state-model-published-form.md)) as code.
 
 - **`TASK`** is the Task the Model is written for, the visuomotor adaptation Task: Schedules hold `p` and `v`, and Sittings add `y`.
 - **`PARAMETERS`** lists `A`, `B`, `sigma_eta` and `sigma_epsilon`. This is the order of the columns of a parameter vector `theta`.
