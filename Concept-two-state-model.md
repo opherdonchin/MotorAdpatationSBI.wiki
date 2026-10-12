@@ -10,21 +10,22 @@ The two-state Model of adaptation as this project writes it: what it is, how it 
 The plan for a movement is the sum of two parts. Both learn from the same error. One learns quickly and forgets quickly (fast); the other learns slowly and forgets slowly (slow):
 
 ```math
-x^f_{t+1} = A_f\, x^f_t - B_f\, v_t\, y_t + \eta^f_t, \qquad
-x^s_{t+1} = A_s\, x^s_t - B_s\, v_t\, y_t + \eta^s_t
+x^f_{t+1} = A_f\, x^f_t - B_f\, v_t\, e_t + \eta^f_t, \qquad
+x^s_{t+1} = A_s\, x^s_t - B_s\, v_t\, e_t + \eta^s_t
 ```
 
 ```math
-y_t = x^f_t + x^s_t + p_t + \varepsilon_t
+y_t = x^f_t + x^s_t + \varepsilon_t, \qquad e_t = y_t + p_t
 ```
 
 This is the model of Smith, Ghazizadeh and Shadmehr (2006) with planning and execution noise, in the form of Hulst et al. (2020). The sign of the error, the vision flag $v_t$, the execution noise feeding back into the plan, the units, the Task and the Schedule Design are as in the one-state Model ([[Code-one-state-model]]).
 
-**One thing differs: what $y$ is.** Here the recorded $y_t$ is the error, where the cursor went relative to the target, and the learning term is $B\, y_t$. This is the lab's convention, and the one all our Models are to use. The movement is $y_t - p_t$. The one-state Model still records the movement as its $y$ and computes the error as $e_t = y_t + p_t$; it is to be changed ([issue #34](https://github.com/opherdonchin/MotorAdpatationSBI/issues/34)). The two hold the same information, but until then a Sitting of one Model must not be read as a Sitting of the other.
+**What $y$ is.** As in the one-state Model, the recorded $y_t$ is the hand: the movement the subject made, the plan plus execution noise. The error, where the cursor went relative to the target, is $e_t = y_t + p_t$, and both states learn from it. (For part of 2026-10-12 this page and the decision said that $y$ was the error. Opher reversed that the same day, and one convention now holds for all our Models.)
 
 | Symbol | In code | Meaning |
 |---|---|---|
-| $y_t$ | `y` | the error (recorded); the movement is $y_t - p_t$ |
+| $y_t$ | `y` | the hand: the movement (recorded) |
+| $e_t$ | | the error, $y_t + p_t$ |
 | $x^f_t$, $x^s_t$ | `x_fast`, `x_slow` | the fast and slow parts of the plan (hidden) |
 | $A_f$, $A_s$ | `Af`, `As` | retention of each state, with $A_f$ below $A_s$ |
 | $B_f$, $B_s$ | `Bf`, `Bs` | adaptation rate of each state, with $B_f$ above $B_s$ |
@@ -40,7 +41,7 @@ One might expect to get the one-state Model back by switching one state off. Tha
 Two cases come close.
 
 - **The nearest one-state behaviour.** Let $B_s$ become very small. The slow state then ignores the error and is only its own noise, decaying by $A_s$. If $A_s$ is well below 1 it stays small. It is then extra noise in the plan and little else changes: the Model behaves like a one-state Model with the fast state's rates and more noise than $\sigma_\eta$ alone. The match is close and not exact, because that extra noise is correlated from Trial to Trial (its variance is $\sigma_\eta^2/(1-A_s^2)$).
-- **An exact link, at the edge of the domain.** If the two retentions are equal, $A_f = A_s = A$, adding the two state equations gives a single plan $x_t = x^f_t + x^s_t$ that follows the one-state Model with adaptation rate $B_f + B_s$ and planning noise $\sqrt 2\,\sigma_\eta$. This is used as a Check of the Simulator, because it is exact: the two Simulators must agree (after subtracting the perturbation from this Model's $y$).
+- **An exact link, at the edge of the domain.** If the two retentions are equal, $A_f = A_s = A$, adding the two state equations gives a single plan $x_t = x^f_t + x^s_t$ that follows the one-state Model with adaptation rate $B_f + B_s$ and planning noise $\sqrt 2\,\sigma_\eta$. This is used as a Check of the Simulator, because it is exact: the two Simulators must agree.
 
 The Prior below puts almost no weight near either case. So a two-state posterior network is not expected to reproduce one-state results, and Sittings simulated from the one-state Model lie outside what it was trained on.
 
