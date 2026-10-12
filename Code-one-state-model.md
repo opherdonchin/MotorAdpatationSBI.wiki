@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | draft |
+| **Status** | understood |
 | **Covers** | `src/models/one_state.py` |
 | **As of** | `042f451` |
 
