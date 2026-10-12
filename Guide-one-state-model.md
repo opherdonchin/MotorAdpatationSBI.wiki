@@ -54,4 +54,4 @@ How they depend on each other:
 
 ## The two-state Model
 
-It has the same pieces in the same places: [[Concept-two-state-model]] for the ideas, decision 0008, a Model page and a Model module, with the designs and `experiments.py` shared.
+It has the same pieces in the same places, with one difference in convention to watch: its recorded `y` is the error, while the one-state Model's `y` is still the movement ([issue #34](https://github.com/opherdonchin/MotorAdpatationSBI/issues/34)). The pieces: [[Concept-two-state-model]] for the ideas, decision 0008, a Model page and a Model module, with the designs and `experiments.py` shared.
