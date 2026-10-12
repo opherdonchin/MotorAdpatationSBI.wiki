@@ -31,7 +31,7 @@ For `n` Sittings on a Schedule of `T` Trials:
 |---|---|---|---|
 | `p` | `(n, T)` | float32 | the perturbation on each Trial (the same in every row: one Schedule) |
 | `v` | `(n, T)` | float32 | the vision flag on each Trial (the same in every row) |
-| `y` | `(n, T)` | float32 | the errors of Sitting `i` |
+| `y` | `(n, T)` | float32 | the movements of Sitting `i` |
 | `A`, `B`, `sigma_eta`, `sigma_epsilon` | `(n, 1)` each | float32 | the parameter value that produced Sitting `i` |
 
 `T` is whatever the Schedule drawn for that call happens to have, so it differs from call to call. Within one call it is the same for all rows; that is what lets the Sittings be one array (see [[Concept-summary-networks]], *Sittings of different lengths*).

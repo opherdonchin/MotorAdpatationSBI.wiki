@@ -20,7 +20,7 @@ y_t = x^f_t + x^s_t + p_t + \varepsilon_t
 
 This is the model of Smith, Ghazizadeh and Shadmehr (2006) with planning and execution noise, in the form of Hulst et al. (2020). The sign of the error, the vision flag $v_t$, the execution noise feeding back into the plan, the units, the Task and the Schedule Design are as in the one-state Model ([[Code-one-state-model]]).
 
-**What $y$ is.** The recorded $y_t$ is the error, where the cursor went relative to the target, and the learning term is $B\, y_t$. This is the lab's convention and the one all our Models use. The movement is $y_t - p_t$. The one-state Model is being changed to match ([pull request #35](https://github.com/opherdonchin/MotorAdpatationSBI/pull/35); before it, its $y$ was the movement and the error was written $e_t = y_t + p_t$). Sittings and Inference Engines saved before that change are in the old convention.
+**One thing differs: what $y$ is.** Here the recorded $y_t$ is the error, where the cursor went relative to the target, and the learning term is $B\, y_t$. This is the lab's convention, and the one all our Models are to use. The movement is $y_t - p_t$. The one-state Model still records the movement as its $y$ and computes the error as $e_t = y_t + p_t$; it is to be changed ([issue #34](https://github.com/opherdonchin/MotorAdpatationSBI/issues/34)). The two hold the same information, but until then a Sitting of one Model must not be read as a Sitting of the other.
 
 | Symbol | In code | Meaning |
 |---|---|---|

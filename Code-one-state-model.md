@@ -1,13 +1,9 @@
 | | |
 |---|---|
 | **Kind** | code |
-| **Status** | needs-review |
+| **Status** | understood |
 | **Covers** | `src/models/one_state.py` |
 | **As of** | `042f451` |
-
-*What `y` is (the error) follows [pull request #35](https://github.com/opherdonchin/MotorAdpatationSBI/pull/35), which is not merged yet. The links and the commit above move to `main` when it is.*
-
-*Set to `needs-review` by Claude on 2026-10-12: Opher had confirmed this page, and two bullets under* How and why *and one under* Invariants and pitfalls *have changed since.*
 
 *One of the descriptions of the one-state Model (the Prior Sampler and the Simulator). How they fit together: [[Guide-one-state-model]].*
 
@@ -23,10 +19,11 @@ An implementation of [the one-state Model of visuomotor adaptation](https://gith
 ## How and why
 
 - **The recursion,** [L98-L107](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/src/models/one_state.py#L98-L107), is the Model's equations, Trial by Trial. The first plan is drawn with the planning noise. On each Trial:
-  - the error `y` is the plan plus the perturbation plus execution noise (so the movement is `y - p`);
+  - the movement is the plan plus execution noise;
+  - the error is the movement plus the perturbation;
   - the next plan keeps a fraction `A` of this one, corrects a fraction `B` of the error when the cursor is visible (`v = 1`), and adds planning noise.
 
-  The error on each Trial is recorded as the Observation `y`, and the plan for the Ground Truth.
+  The plan on each Trial is recorded for the Ground Truth.
 - **The Prior,** [L146-L168](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/src/models/one_state.py#L146-L168): four independent normals on unbounded scales, pushed through `expit` (for `A`, `B`) and `exp` (for the noises). The planning noise is the execution noise times a ratio, so its Prior comes through that ratio.
 - **Why whole Sittings:** each Model simulates a whole Sitting so that it can vectorize as suits it ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0006-models-tasks-and-designs.md)).
 
@@ -38,6 +35,5 @@ The Simulator and Prior Sampler produce the Simulated Experiments on which Bayes
 
 - **`PARAMETERS` is the only place parameter order is defined.** `sample_prior` returns columns in that order and `simulate_sitting` unpacks `theta` in it.
 - **Ground Truth stays apart from the Sitting.** Analyses must never be given it; only Checks.
-- **`y` is the error, not the movement.** The learning term is `B y`, the same in every Model. The movement is `y - p`. (Until 2026-10-12 `y` was the movement; Sittings and Inference Engines saved before then are in the old convention.)
-- **Sign convention:** the error is the movement plus the perturbation, so a learner moves towards `-p`, not `+p`, and the error goes towards 0 (not all the way: forgetting leaves `(1 - A) p / (1 - A + B)`).
+- **Sign convention:** the error is `y + p`, so a learner moves towards `-p`, not `+p`.
 - **Schedules must have exactly the Task's Conditions** (`p`, `v`). Anything else is rejected rather than ignored.

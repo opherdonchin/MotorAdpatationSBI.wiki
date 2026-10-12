@@ -5,8 +5,6 @@
 | **Covers** | `notebooks/one_state_posterior.ipynb` |
 | **As of** | `eb5e66b` |
 
-*What `y` is (the error) follows [pull request #35](https://github.com/opherdonchin/MotorAdpatationSBI/pull/35), which is not merged yet. The links and the commit above move to `main` when it is.*
-
 *One of the descriptions of the one-state Model (the notebook that uses the other three). How they fit together: [[Guide-one-state-model]].*
 
 ## What it does
@@ -49,7 +47,7 @@ It is step C3b of [issue #12](https://github.com/opherdonchin/MotorAdpatationSBI
 - **The text states numbers from one run.** `#[results]` and the model page quote this run's outputs. Rerunning the notebook changes them slightly (see below), and the text must be rewritten with it.
 - **Runs with the same seed differ.** Training on a graphics card is not reproducible bit for bit. Three runs gave Log Gamma for `B` of -3.2, 1.5 and 0.5: one narrow failure of calibration and two passes. A single verdict near the edge of the band is not settled.
 - **The order of the random draws matters.** `sample_batch` uses the notebook's `rng_batches` stream, which BayesFlow does not know about. The validation batch is drawn first, then the training batches. The test Experiment has its own stream, so it is the same however long training runs.
-- **The Sittings are not rescaled before the summary network.** Only the parameters are standardized (`standardize="inference_variables"`). This works because errors and perturbations are already of order 1 in our units; a Task in other units would need a look.
+- **The Sittings are not rescaled before the summary network.** Only the parameters are standardized (`standardize="inference_variables"`). This works because movements and perturbations are already of order 1 in our units; a Task in other units would need a look.
 - **`TimeSeriesNetwork` ignores a padding mask without saying so.** If batches are ever padded, the padding will be read as data.
 - **Running the notebook overwrites the saved Engine** in `outputs/one_state/engines/posterior_random_blocks/`.
 - **The validation batch is on one Schedule,** so the level of the validation loss need not match the training loss; only its trend is meaningful.

@@ -5,15 +5,13 @@
 | **Covers** | `src/designs/visuomotor_adaptation_task.py`, `src/designs/visuomotor_adaptation_experiment.py` |
 | **As of** | `042f451` |
 
-*What `y` is (the error) follows [pull request #35](https://github.com/opherdonchin/MotorAdpatationSBI/pull/35), which is not merged yet. The links and the commit above move to `main` when it is.*
-
 *One of the descriptions of the one-state Model (the Task and the Schedule Generator). How they fit together: [[Guide-one-state-model]].*
 
 ## What it does
 
 Everything specific to the visuomotor adaptation Task rather than to a Model ([decision 0006](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0006-models-tasks-and-designs.md)).
 
-- **The Task's contract,** [visuomotor_adaptation_task.py](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/src/designs/visuomotor_adaptation_task.py): `CONDITION_VARS = ("p", "v")` (perturbation and vision flag on each Trial) and `OBSERVATION_VARS = ("y",)` (the error: where the cursor went relative to the target; the movement angle is `y - p`). A Model written for this Task reads these names. Nothing else is in the file.
+- **The Task's contract,** [visuomotor_adaptation_task.py](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/src/designs/visuomotor_adaptation_task.py): `CONDITION_VARS = ("p", "v")` (perturbation and vision flag on each Trial) and `OBSERVATION_VARS = ("y",)` (movement angle). A Model written for this Task reads these names. Nothing else is in the file.
 - **The experiment design,** [visuomotor_adaptation_experiment.py](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/src/designs/visuomotor_adaptation_experiment.py):
   - the four Trial Types (`TRIAL_TYPES`): baseline, +1, -1, no vision;
   - the Schedule Generator `sample_schedule(rng, schedule_design)`, which draws one Sitting's Schedule from the random-Blocks Schedule Design of [decision 0005](https://github.com/opherdonchin/MotorAdpatationSBI/blob/042f451/docs/decisions/0005-one-state-model-published-form.md).

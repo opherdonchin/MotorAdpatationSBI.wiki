@@ -20,7 +20,7 @@ The network is shown the Sitting and asked to produce a probability distribution
 
 **Two networks in a row.**
 
-- The **summary network** reads the Sitting, Trial by Trial (the perturbation, the vision flag and the error on each), and compresses it into a short vector of numbers: learned summary statistics. This is what lets Sittings of different lengths be handled by one network. Nobody tells it which statistics to compute; it learns the ones that help predict the parameters. For our Model we would expect it to discover things like how fast the movement follows a perturbation, how variable it is, and how correlated successive movements are.
+- The **summary network** reads the Sitting, Trial by Trial (the perturbation, the vision flag and the movement on each), and compresses it into a short vector of numbers: learned summary statistics. This is what lets Sittings of different lengths be handled by one network. Nobody tells it which statistics to compute; it learns the ones that help predict the parameters. For our Model we would expect it to discover things like how fast the movement follows a perturbation, how variable it is, and how correlated successive movements are.
 - The **inference network** takes that summary vector and turns it into a distribution over the parameters, from which we can draw as many posterior samples as we like.
 
 **In symbols.** With $s = h_\psi(\text{Sitting})$ the summary and $q_\phi(\theta \mid s)$ the distribution the inference network outputs, training adjusts $\phi$ and $\psi$ to make
